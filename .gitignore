@@ -1,0 +1,9 @@
+# Local output from build.ps1
+/build/
+*.exe
+*.zip
+*.pdb
+*.user
+.vs/
+Thumbs.db
+.DS_Store

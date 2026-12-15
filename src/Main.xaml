@@ -1,0 +1,228 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="倒握鼠标" Width="458" SizeToContent="Height" ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen" Background="#F4F7F8" Foreground="#162F35"
+        FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14"
+        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources>
+    <Style x:Key="Switch" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Border x:Name="Row" Background="Transparent" Padding="16,10" CornerRadius="10">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ContentPresenter VerticalAlignment="Center" Margin="0,0,7,0"/>
+                <Border x:Name="Track" Grid.Column="1" Width="40" Height="23" CornerRadius="12"
+                        Background="#97A7AB" VerticalAlignment="Center">
+                  <Ellipse x:Name="Thumb" Fill="White" Width="17" Height="17" HorizontalAlignment="Left" Margin="3,0"/>
+                </Border>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Track" Property="Background" Value="#087C71"/>
+                <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="#F1F8F7"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="#E7F4F2"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="Row" Property="Background" Value="#DEEEEB"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Label" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="DemiBold"/>
+      <Setter Property="FontSize" Value="15"/>
+    </Style>
+    <Style x:Key="Sub" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#52686E"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Margin" Value="0,3,0,0"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="LineIcon" TargetType="Path">
+      <Setter Property="Stroke" Value="#12786F"/>
+      <Setter Property="StrokeThickness" Value="1.7"/>
+      <Setter Property="StrokeLineJoin" Value="Round"/>
+      <Setter Property="StrokeStartLineCap" Value="Round"/>
+      <Setter Property="StrokeEndLineCap" Value="Round"/>
+    </Style>
+    <Style x:Key="KeyCap" TargetType="Border">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#CEDADC"/>
+      <Setter Property="BorderThickness" Value="1,1,1,2"/>
+      <Setter Property="CornerRadius" Value="5"/>
+      <Setter Property="Padding" Value="8,2,8,3"/>
+      <Setter Property="TextElement.FontSize" Value="12"/>
+      <Setter Property="TextElement.FontWeight" Value="DemiBold"/>
+    </Style>
+    <LinearGradientBrush x:Key="Teal" StartPoint="0,0" EndPoint="1,0.35">
+      <GradientStop Offset="0" Color="#0D343A"/><GradientStop Offset="1" Color="#0D605C"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="Slate" StartPoint="0,0" EndPoint="1,0.35">
+      <GradientStop Offset="0" Color="#2A3945"/><GradientStop Offset="1" Color="#455C6B"/>
+    </LinearGradientBrush>
+  </Window.Resources>
+
+  <StackPanel x:Name="Surface" Margin="18,16,18,13">
+    <Border x:Name="Hero" Background="{StaticResource Teal}" CornerRadius="16" Height="160">
+      <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Margin="23,0,0,0">
+          <StackPanel Orientation="Horizontal">
+            <Ellipse x:Name="Dot" Width="11" Height="11" Fill="#00D9A3" Stroke="White" StrokeThickness="1.5" Margin="0,2,9,0"/>
+            <TextBlock x:Name="Status" Text="倒握已开启" Foreground="White" FontSize="23" FontWeight="Bold"/>
+          </StackPanel>
+          <TextBlock x:Name="Instruction" Text="尾部朝前，停稳后显示绿点" FontSize="13" Foreground="#E0F3F0" Margin="0,5,0,17"/>
+          <Button x:Name="Toggle" HorizontalAlignment="Left" Cursor="Hand"
+                  Foreground="#103C3C" Background="#A4F5D8" Padding="16,8" AutomationProperties.Name="切换倒握模式">
+            <Button.Template>
+              <ControlTemplate TargetType="Button">
+                <Border x:Name="Action" Background="{TemplateBinding Background}" CornerRadius="9"
+                        Padding="{TemplateBinding Padding}">
+                  <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Action" Property="Background" Value="#D8FFEF"/></Trigger>
+                  <Trigger Property="IsPressed" Value="True"><Setter TargetName="Action" Property="Background" Value="#79DEBD"/></Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Button.Template>
+            <StackPanel Orientation="Horizontal">
+              <Path x:Name="ActionIcon" Fill="#103C3C" Data="M 0,0 H 4 V 12 H 0 Z M 7,0 H 11 V 12 H 7 Z" VerticalAlignment="Center"/>
+              <TextBlock x:Name="ActionLabel" Text="暂停倒握" FontWeight="Bold" Margin="9,0,0,0"/>
+            </StackPanel>
+          </Button>
+        </StackPanel>
+
+        <!-- Two half-turn arrows surround a top-down view of the actual grip. -->
+        <Canvas Width="156" Height="156" HorizontalAlignment="Right" Margin="0,0,13,0"
+                IsHitTestVisible="False" UseLayoutRounding="False" SnapsToDevicePixels="False">
+          <Ellipse Canvas.Left="5" Canvas.Top="5" Width="146" Height="146" Stroke="#21C0FFEB" StrokeThickness="1"/>
+          <Ellipse Canvas.Left="18" Canvas.Top="18" Width="120" Height="120" Fill="#0AFFffff"
+                   Stroke="#36D6F8F2" StrokeThickness="1" StrokeDashArray="2 5"/>
+          <Path Stroke="#9AF3D6" StrokeThickness="2.5" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                Data="M 33,115 A 59,59 0 0 1 32,41 L 32,53 M 32,41 L 20,43 M 123,41 A 59,59 0 0 1 124,115 L 124,103 M 124,115 L 136,113"/>
+          <Canvas x:Name="MouseArt" Width="156" Height="156" RenderTransformOrigin="0.5,0.5">
+            <Path Fill="#3707151F" Data="M 78,28 C 99,28 111,42 112,65 L 112,94 Q 111,133 78,133 Q 45,133 44,94 L 44,65 C 45,42 57,28 78,28 Z">
+              <Path.RenderTransform><TranslateTransform X="2" Y="4"/></Path.RenderTransform>
+            </Path>
+            <Path Data="M 78,24 C 99,24 111,38 112,61 L 112,90 Q 111,129 78,129 Q 45,129 44,90 L 44,61 C 45,38 57,24 78,24 Z" StrokeThickness="1" Stroke="#B6ECE0">
+              <Path.Fill>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0.25">
+                  <GradientStop Offset="0" Color="#BFDFDD"/><GradientStop Offset="0.24" Color="#F5FFFC"/>
+                  <GradientStop Offset="0.65" Color="#E4F5F2"/><GradientStop Offset="1" Color="#AED2D0"/>
+                </LinearGradientBrush>
+              </Path.Fill>
+            </Path>
+            <Path Fill="#7CFFFFFF" Data="M 46,80 L 76.9,80 L 76.9,127 Q 45,126 46,88 Z"/>
+            <Path Stroke="#316762" StrokeThickness="1.6" Data="M 44,79 Q 78,84 112,79 M 78,81.5 V 129"/>
+            <Rectangle Canvas.Left="72.5" Canvas.Top="88" Width="11" Height="24" RadiusX="5.5" RadiusY="5.5" Fill="#235053"/>
+            <Rectangle Canvas.Left="74.5" Canvas.Top="90" Width="7" Height="18" RadiusX="3.5" RadiusY="3.5" Fill="#61D2AE"/>
+            <Path Stroke="#24635F" StrokeThickness="1" Data="M 75,96 H 81 M 75,100 H 81 M 75,104 H 81"/>
+            <Path Stroke="#669590" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                  StrokeLineJoin="Round" Data="M 73,51 L 78,46 L 83,51 M 73,57 L 78,52 L 83,57"/>
+          </Canvas>
+        </Canvas>
+      </Grid>
+    </Border>
+    <Grid Height="54" Margin="6,0">
+      <TextBlock Text="全局切换" VerticalAlignment="Center" FontSize="13" Foreground="#465D61"/>
+      <StackPanel x:Name="Shortcut" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Border Style="{StaticResource KeyCap}"><TextBlock Text="Ctrl"/></Border>
+        <TextBlock Text="+" Foreground="#63787D" Margin="6,0" VerticalAlignment="Center"/>
+        <Border Style="{StaticResource KeyCap}"><TextBlock x:Name="Mod" Text="Alt"/></Border>
+        <TextBlock Text="+" Foreground="#63787D" Margin="6,0" VerticalAlignment="Center"/>
+        <Border Style="{StaticResource KeyCap}"><TextBlock x:Name="Hotkey" Text="空格"/></Border>
+      </StackPanel>
+    </Grid>
+    <Border x:Name="Alert" Visibility="Collapsed" CornerRadius="8" Background="#FFF0D5" Padding="12,10" Margin="0,0,0,12">
+      <TextBlock x:Name="Warning" FontSize="13" Foreground="#784813" TextWrapping="Wrap"/>
+    </Border>
+    <Border Background="White" CornerRadius="13" BorderBrush="#DDE6E8" BorderThickness="1" Padding="2">
+      <StackPanel>
+        <CheckBox x:Name="Swap" Style="{StaticResource Switch}" AutomationProperties.Name="互换左右键">
+          <DockPanel>
+            <Canvas Width="24" Height="24" Margin="0,0,14,0" VerticalAlignment="Center">
+              <Path Style="{StaticResource LineIcon}" Data="M 2,7 H 21 L 16,2 M 21,7 L 16,12 M 22,17 H 3 L 8,12 M 3,17 L 8,22"/>
+            </Canvas>
+            <StackPanel>
+              <TextBlock Style="{StaticResource Label}" Text="互换左右键"/>
+              <TextBlock Style="{StaticResource Sub}" Text="由 Windows 互换，暂停后恢复"/>
+            </StackPanel>
+          </DockPanel>
+        </CheckBox>
+        <Border Background="#E8EDEE" Margin="54,0,16,0" Height="1"/>
+        <CheckBox x:Name="Scroll" Style="{StaticResource Switch}" AutomationProperties.Name="反转滚轮">
+          <DockPanel>
+            <Canvas Width="24" Height="24" Margin="0,0,14,0" VerticalAlignment="Center">
+              <Path Style="{StaticResource LineIcon}" Data="M 8,5 L 12,1 L 16,5 M 8,19 L 12,23 L 16,19"/>
+              <Rectangle Canvas.Left="8.5" Canvas.Top="7" Width="7" Height="10" RadiusX="3.5" RadiusY="3.5" Stroke="#12786F" StrokeThickness="1.7"/>
+            </Canvas>
+            <StackPanel>
+              <TextBlock Style="{StaticResource Label}" Text="反转滚轮"/>
+              <TextBlock Style="{StaticResource Sub}" Text="同时校正上下和左右滚动方向"/>
+            </StackPanel>
+          </DockPanel>
+        </CheckBox>
+        <Border Background="#E8EDEE" Margin="54,0,16,0" Height="1"/>
+        <CheckBox x:Name="Keys" Style="{StaticResource Switch}" AutomationProperties.Name="键盘代点，F8 左键，F9 右键，按住可拖动">
+          <DockPanel>
+            <Canvas Width="24" Height="24" Margin="0,0,14,0" VerticalAlignment="Center">
+              <Rectangle Canvas.Left="1" Canvas.Top="5" Width="22" Height="15" Stroke="#12786F" RadiusX="3" RadiusY="3" StrokeThickness="1.7"/>
+              <Path Style="{StaticResource LineIcon}" Data="M 5,9 H 6 M 9.5,9 H 10.5 M 14,9 H 15 M 18.3,9 H 19 M 5,12.5 H 6 M 9.5,12.5 H 10.5 M 14,12.5 H 15 M 18.3,12.5 H 19 M 8,16 H 16"/>
+            </Canvas>
+            <StackPanel>
+              <TextBlock Style="{StaticResource Label}" Text="键盘代点"/>
+              <TextBlock Style="{StaticResource Sub}" Text="F8 左键，F9 右键，按住可拖动"/>
+            </StackPanel>
+          </DockPanel>
+        </CheckBox>
+      </StackPanel>
+    </Border>
+    <Border Background="White" CornerRadius="12" BorderBrush="#DDE6E8" BorderThickness="1" Padding="15,11" Margin="0,10,0,0">
+      <StackPanel>
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock FontSize="13" Text="移动速度" VerticalAlignment="Center"/>
+        <ComboBox x:Name="Speed" Grid.Column="1" AutomationProperties.Name="倒握移动速度" Margin="8,0,0,0"
+                  Width="78" FontSize="13" SelectedIndex="1" Padding="8,5" Cursor="Hand">
+          <ComboBoxItem>75%</ComboBoxItem><ComboBoxItem>100%</ComboBoxItem><ComboBoxItem>110%</ComboBoxItem>
+          <ComboBoxItem>125%</ComboBoxItem><ComboBoxItem>150%</ComboBoxItem><ComboBoxItem>175%</ComboBoxItem>
+        </ComboBox>
+        <TextBlock Grid.Column="3" FontSize="13" Text="光标绿点" VerticalAlignment="Center"/>
+        <ComboBox x:Name="BadgeMode" Grid.Column="4" AutomationProperties.Name="光标绿点" Margin="8,0,0,0"
+                  Width="102" FontSize="13" SelectedIndex="0" Padding="8,5" Cursor="Hand">
+          <ComboBoxItem>停稳显示</ComboBoxItem><ComboBoxItem>始终跟随</ComboBoxItem><ComboBoxItem>关闭</ComboBoxItem>
+        </ComboBox>
+      </Grid>
+      <Border x:Name="ClickPad" Background="#EDF5F4" CornerRadius="7" Cursor="Hand"
+              Padding="11,8" Margin="0,10,0,0" ToolTip="在这块区域试按鼠标，数字表示本次打开窗口后的点击次数">
+        <Grid>
+          <TextBlock Text="在这里试按左右键" FontSize="13" Foreground="#375E5C" VerticalAlignment="Center"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <TextBlock x:Name="LeftCount" Text="左键  0" Width="83" FontSize="13" FontWeight="DemiBold" Foreground="#51696C" TextAlignment="Right"/>
+            <TextBlock x:Name="RightCount" Text="右键  0" Width="83" FontSize="13" FontWeight="DemiBold" Foreground="#51696C" TextAlignment="Right"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+      </StackPanel>
+    </Border>
+    <TextBlock Text="最小化到托盘   ·   关闭窗口即退出并恢复鼠标" Foreground="#53696F"
+               HorizontalAlignment="Center" FontSize="12" Margin="0,13,0,1"/>
+  </StackPanel>
+</Window>
