@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlipMouse 倒握鼠标 · 对腱鞘炎用户友好的 Windows 鼠标工具</title>
+  <meta name="description" content="把鼠标转过 180°，指针照常移动。FlipMouse 让你用另一只手完成点击和拖动，减少握鼠标那只手的重复按压。Windows 便携版，无需安装驱动。">
+  <meta name="theme-color" content="#f7f9f5">
+  <meta property="og:title" content="FlipMouse 倒握鼠标 · 一只手移动，另一只手点击">
+  <meta property="og:description" content="对腱鞘炎用户友好的 Windows 鼠标辅助工具，支持 180° 倒握、键盘代点与拖动。">
+  <meta property="og:image" content="https://edwardhaoz.github.io/FlipMouse/assets/active.png">
+  <link rel="icon" href="assets/active.ico">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./"><img src="assets/active.ico" alt="" width="36" height="36">FlipMouse<span>倒握鼠标</span></a>
+  <nav aria-label="主导航">
+    <a href="#start">使用方法</a>
+    <a href="#faq">常见问题</a>
+    <a class="source" href="https://github.com/EdwardHaoz/FlipMouse">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main>
+  <section class="hero wrap" aria-labelledby="heading">
+    <div class="intro">
+      <p class="eyebrow"><span></span>对腱鞘炎用户友好的操作设计</p>
+      <h1 id="heading">一只手移动，<br><em>另一只手点击。</em></h1>
+      <p class="lead">把鼠标在桌面上转 180°，指针依然跟着手的方向走。开启<span class="nowrap">「键盘代点」</span>，用另一只手按 F8 左击、F9 右击，减少握鼠标那只手的重复按压。</p>
+      <div class="actions">
+        <a class="download" href="https://github.com/EdwardHaoz/FlipMouse/releases/latest/download/FlipMouse-Windows.zip">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4.7 10.6 3.5v8H2zm10-1.4L22 2v9.5H12zM2 12.9h8.6v8L2 19.7zm10 0h10V22l-10-1.3z"/></svg>
+          下载 Windows 便携版
+        </a>
+        <a class="secondary" href="https://github.com/EdwardHaoz/FlipMouse/releases/tag/v1.2.0">版本说明 <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="small">v1.2.0　·　ZIP 约 262 KB　·　无需安装驱动</p>
+    </div>
+
+    <div class="orientation" id="orientation">
+      <div class="stage">
+        <div class="ring"></div>
+        <div class="guide"><i></i>屏幕方向<i></i></div>
+        <div class="dial" aria-hidden="true">
+          <svg viewBox="0 0 360 360" fill="none">
+            <circle cx="180" cy="180" r="162" stroke="#2c7667" opacity=".4" stroke-dasharray="1 7" stroke-width="4"/>
+            <g stroke="#137567" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6">
+              <path d="M62 254a140 140 0 0 1 9-162l-1 19m1-19-19 4"/>
+              <path d="M298 106a140 140 0 0 1-9 162l1-19m-1 19 19-4"/>
+            </g>
+          </svg>
+        </div>
+        <div class="mouse"><img src="assets/mouse.svg" alt="无线鼠标朝向演示" width="220" height="320"></div>
+        <span class="angle" id="angle">180°</span>
+      </div>
+      <div class="switcher" role="group" aria-label="切换图中鼠标朝向">
+        <button type="button" data-angle="0" aria-pressed="false">正握</button>
+        <button type="button" data-angle="180" aria-pressed="true">倒握</button>
+      </div>
+      <div class="grip" id="grip" aria-live="polite">尾部朝向屏幕，按键朝向自己</div>
+    </div>
+  </section>
+
+  <section class="how" id="start" aria-labelledby="getting-started">
+    <div class="wrap steps">
+      <div>
+        <p class="eyebrow"><span></span>从拖动一个文件开始</p>
+        <h2 id="getting-started">握鼠标的手，只管移动。</h2>
+        <ol>
+          <li><h3>把鼠标在桌面上转半圈</h3>
+            <p>解压后双击「倒握鼠标.exe」，让鼠标尾部朝前。向右推时，指针也向右走。左右键和滚轮会一起调整。</p></li>
+          <li><h3>打开「键盘代点」</h3>
+            <p>把指针移到窗口下方的试按区。用另一只手按 <kbd>F8</kbd> 左击、<kbd>F9</kbd> 右击，看看对应的数字是否增加。</p></li>
+          <li><h3>按住 F8，移动，再松开</h3>
+            <p>将指针移到文件上，按住 <kbd>F8</kbd>，移动鼠标到目标文件夹，再松开。整个过程不用按住鼠标左键。</p></li>
+        </ol>
+        <p class="return">想换回正握？按 <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>空格</kbd> 即可。</p>
+      </div>
+      <figure>
+        <img src="assets/active.png" width="884" height="1132" alt="FlipMouse 主窗口，打开第三项「键盘代点」即可使用 F8 和 F9">
+        <figcaption>Windows 版实际界面 · 键盘代点默认关闭</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap faq" id="faq" aria-labelledby="questions">
+    <div><h2 id="questions">常见问题</h2><a href="https://github.com/EdwardHaoz/FlipMouse/issues">反馈使用问题 ↗</a></div>
+    <div>
+      <details open><summary>“对腱鞘炎用户友好”具体指什么？</summary>
+        <p>如果按住鼠标拖动让你感到不适，可以把按压交给另一只手，在正握和倒握之间切换，选择自己更舒适的操作方式。FlipMouse 是操作辅助工具，不能治疗腱鞘炎。倒握时如果不舒服，请停止使用这种握法。</p></details>
+      <details><summary>光标旁的绿点为什么会消失？</summary>
+        <p>移动时默认隐藏绿点，停稳约 60 毫秒后重新显示，此时仍在倒握模式。也可将绿点设为「始终跟随」或「关闭」。如果指针移动距离太短，试试把移动速度从 100% 调到 110% 或 125%。</p>
+        <img src="assets/cursor.png" width="480" height="104" alt="正握时显示普通指针，倒握停稳后右上方有绿色圆点"></details>
+      <details><summary>怎么暂停？退出后左右键会恢复吗？</summary>
+        <p>按全局快捷键暂停，或直接关闭主窗口退出。最小化会让程序继续在托盘运行。如果组合键被占用，以主窗口显示的快捷键为准。</p>
+        <p>互换左右键会临时改变 Windows 的全局主次键设置，暂停或退出时恢复。任务管理器中的第二个同名进程会在主程序意外退出时尝试还原。若强制结束两个进程后按键仍相反，可在 Windows 鼠标设置中改回主鼠标按钮。</p></details>
+      <details><summary>可以用在哪些电脑和应用上？</summary>
+        <p>适用于装有 .NET Framework 4.8 的 Windows 桌面环境，已在 Windows 11 上测试。它会影响同一桌面的其他鼠标和部分触控板。直接读取原始输入的游戏可能忽略校正，管理员窗口可能拒绝键盘代点或模拟滚轮。</p>
+        <p>当前程序未签名。可在<a href="https://github.com/EdwardHaoz/FlipMouse/releases/tag/v1.2.0">发行页</a>核对下载文件的 SHA-256 校验值，也可以<a href="https://github.com/EdwardHaoz/FlipMouse#从源码构建">从源码构建</a>。</p></details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><strong>FlipMouse · 倒握鼠标</strong><a href="https://github.com/EdwardHaoz/FlipMouse/releases/latest/download/FlipMouse-Windows.zip">下载 Windows 版 ↓</a></div></footer>
+<script>
+  const stage = document.querySelector('#orientation');
+  const buttons = stage.querySelectorAll('button');
+  for (const button of buttons) button.addEventListener('click', () => {
+    const normal = button.dataset.angle === '0';
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+    stage.classList.toggle('normal', normal);
+    document.querySelector('#angle').textContent = normal ? '0°' : '180°';
+    document.querySelector('#grip').textContent = normal ? '按键朝向屏幕，尾部朝向自己' : '尾部朝向屏幕，按键朝向自己';
+  });
+</script>
+</body>
+</html>
